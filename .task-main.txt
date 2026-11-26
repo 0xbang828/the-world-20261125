@@ -1,43 +1,50 @@
-You are working in the git repository at /root/makefun/entries/news-20261125, an entry for the make.fun bounty
-news-image-20261125 ("Sum up 25 November's world news in one image").
+You are working in the git repository at /root/makefun/entries/news-20261125, which is an entry for the make.fun
+bounty news-image-20261125 ("Sum up 25 November's world news in one image").
 
-Already done by the design pass, DO NOT MODIFY: `entry.png` (the finished image, 1024x1024) and `board.html`
-(the HTML it was rendered from). `README.md` is written. `LICENSE` is the kit's MIT file.
+Already finished, DO NOT MODIFY: `entry.png` (the finished 1024x1024 image) and `board.html` (the HTML it was
+rendered from). `README.md` and `LICENSE` are already written. `.makefun/owner.json` is bounty metadata, leave it.
 
-YOUR TASK: replace the starter `main.ts` with a real program, test it, and commit.
+YOUR TASK: replace the starter `main.ts` with a real program, test it thoroughly, and commit.
 
-The grader runs `main.ts` with Node 22, standard library only, NO network, NO installed packages, twice, and both
-runs must write identical bytes to `/output/entry.png`. Write it yourself with your file-writing tool.
+The grader runs `main.ts` with Node 22, standard library only, NO network, NO installed packages, TWICE, and both
+runs must write identical bytes to `/output/entry.png`. Write the program yourself with your file-writing tool.
 
 Requirements for `main.ts`:
 
-1. Node 22, ESM, standard library only (`node:fs`, `node:path`, `node:crypto`, `node:url`). No third-party imports.
-2. Read the output directory from `process.env.MAKEFUN_OUTPUT_DIR`, default `/output`, and create it recursively if
-   absent.
-3. Locate `entry.png` beside the program via `new URL('./entry.png', import.meta.url)`, so it works when the
-   repository is mounted read-only.
-4. Validate BEFORE copying, and throw with a clear message on failure. The rules say a malformed or oversized image
-   makes the entry invalid and takes no prize, so fail loudly:
+1. Node 22, ESM, standard library only (`node:fs`, `node:path`, `node:crypto`, `node:zlib`, `node:url`). No
+   third-party imports at all.
+2. Read the output directory from `process.env.MAKEFUN_OUTPUT_DIR`, default `/output`, and create it recursively
+   if it is absent.
+3. Locate `entry.png` beside the program with `new URL('./entry.png', import.meta.url)`, so it works when the repo
+   is mounted read-only.
+4. Validate BEFORE copying and fail loudly (throw, non-zero exit) with a clear message. The rules say a malformed
+   or oversized image makes the entry invalid and takes no prize:
    - the PNG signature must be exactly `89 50 4E 47 0D 0A 1A 0A`;
-   - read width and height from the IHDR chunk with `readUInt32BE` and reject anything over 1024 in either axis;
-   - reject a file over 1_048_576 bytes;
-   - walk every chunk, verifying each CRC with `zlib.crc32` over the type+data bytes, and name the first bad chunk;
+   - read width and height from the IHDR chunk and reject anything over 1024 on either axis;
+   - reject a file larger than 1_048_576 bytes;
+   - walk every chunk, verifying each CRC with `zlib.crc32` over the 4 type bytes plus the data, and name the
+     first bad chunk;
    - require the final chunk to be IEND.
-5. Copy the bytes, then read the copy back and compare its sha256 with the source's, so a short write cannot pass.
-6. Deterministic: no timestamps, no randomness. Print only deterministic lines — dimensions, byte count, chunk
-   count, sha256.
+5. Copy the bytes, then read the copy back and compare its sha256 to the source's, so a short write cannot pass.
+6. Deterministic: no timestamps, no randomness, no locale-dependent output. Print only deterministic lines —
+   dimensions, byte count, chunk count, sha256.
 
-Then test it, and report the real output of each test:
+Then TEST it and report the real output of every test:
 
-- `node --check main.ts` (or `npx tsc --noEmit` if available) for syntax.
-- Run it twice into two separate temp dirs under /tmp and `cmp` the two outputs.
-- Confirm no third-party imports: grep the file.
-- Prove the guards actually fire, each in a temp dir, expecting a non-zero exit and a clear message: a corrupted
-  IDAT byte (CRC mismatch), a bad signature, a stripped IEND, a file over 1 MiB, and an IHDR declaring 2000x2000.
+- syntax check: `node --check main.ts`
+- run it twice into two separate temp dirs under /tmp, then `cmp` the two outputs
+- confirm there are no third-party imports (grep the file)
+- prove each guard actually fires, one case per temp dir, each expecting a non-zero exit and a clear message:
+  a corrupted IDAT byte (CRC mismatch), a bad signature, a stripped IEND, a file over 1 MiB, and an IHDR that
+  declares 2000x2000
 
-Finally: `git add -A` and commit with a message that explains what the program verifies and why, using
-`git -c user.name="0xbang828" -c user.email="0xbang828@users.noreply.github.com" commit`. Do not push.
+Finally `git add -A` and commit, using:
+`git -c user.name="0xbang828" -c user.email="0xbang828@users.noreply.github.com" commit -m "..."`
 
-Work only inside /root/makefun/entries/news-20261125. Do not touch any other directory, do not read any
-credentials file, do not print any API key. When you are done, print a short summary: the files you changed, the
-sha256 of entry.png, the exact output of the two runs, and the result of each guard test.
+Do not push. Do not create a remote.
+
+CONSTRAINTS: work only inside /root/makefun/entries/news-20261125. Do not read any credentials file, do not print
+any API key, do not touch any other directory, do not install anything.
+
+When done, print a short summary: files changed, the sha256 of entry.png, the exact output of the two runs, and the
+result of each guard test.
