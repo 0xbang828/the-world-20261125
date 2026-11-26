@@ -1,0 +1,130 @@
+You are building an entry for the make.fun bounty `news-image-20261125`, "Sum up 25 November's world news in one
+image". The repository is /root/makefun/entries/news-20261125.
+
+The deliverable is ONE image, 1024x1024, at most 1 MiB, that a judge (an AI model with vision and no news feed)
+compares two-at-a-time against other entries. Read `/root/makefun/kits/ni25/news-image-20261125-kit/RULES.txt`
+lines 19-30 for the judge's five criteria, in order of weight:
+
+1. It is one day's news and NAMES that day (the date must be unmistakable in the image).
+2. Selection and breadth: the day's most consequential stories, across regions and fields.
+3. It reads: a viewer who missed the day can tell what happened from the image alone, each story clear from its
+   picture and short labels, with nothing self-contradictory or false.
+4. Faithful: what happened, as reported, without hype or speculation shown as fact.
+5. Craft: one clear composition, rendered cleanly, legible at about 300 pixels across, no smears or garbled text.
+
+The last criterion is a hard constraint: at 300px across, the headlines and the date must still be readable. Small
+body text may blur; the headlines and the date may not.
+
+## The facts — all verified against two published reports of 25 November 2026
+
+Use these and nothing invented. Do not add any figure that is not listed here.
+
+FEATURED (each gets an icon, a headline and one line of detail):
+
+1. WASHINGTON, trade — The US proposes tariffs of up to 20% on goods from 14 major trading partners: China (the
+   highest rate, stacked on existing duties), the EU, India, Japan and 10 more. Detail: "US proposes duties on
+   China, the EU, India, Japan and 10 more."
+2. NEW YORK, markets — The Nasdaq falls about 4% as the AI trade sells off and chip stocks slide. Nvidia closes at
+   $149.30, down from its October peak of $243.37. Detail: "Chip selloff deepens; Nvidia closes $149.30, off its
+   $243.37 peak."
+3. CAIRO, disaster — A fuel tanker overturns and explodes on the Ring Road in Giza; at least 31 killed, 21 injured,
+   27 vehicles burned. Detail: "Fuel truck overturns on Cairo ring road; 27 vehicles burn in Giza."
+4. WEST JAVA, disaster — Flooding in an unauthorised gold mine at Bogor; 9 confirmed dead, 17 believed trapped,
+   bodies found 30 to 70 m down. Detail: "Flood fills an illegal gold shaft in Bogor, 30 to 70 m down."
+5. JIUQUAN, space — China's Shenzhou-24 launches and docks at Tiangong carrying Muhammad Zeeshan Ali, the first
+   Pakistani in orbit and the station's first foreign crew member. Detail: "Shenzhou-24 docks; Zeeshan Ali is the
+   station's first foreign crew."
+6. LONDON, energy — Ofgem raises the energy price cap 26% from January: a typical bill goes from £1,723 to £2,166,
+   driven by gas prices after the Iran war. Detail: "Ofgem: typical bill £1,723 to £2,166 from January, on gas
+   prices."
+7. KYIV, war — Russia launches 112 drones at Ukraine overnight, killing at least 7; Ukrainian drones strike three
+   Russian oil refineries and an airbase. Detail: "112 drones on Ukraine kill 7; Kyiv strikes 3 Russian oil plants."
+8. DHAKA, labour — Bangladesh's Minimum Wage Board raises the garment minimum wage 36%, from Tk 12,500 to
+   Tk 17,000, after weeks of protests; unions had demanded Tk 18,000. Detail: "Bangladesh raises the minimum to
+   Tk 17,000 after weeks of unrest."
+
+ALSO ON 25 NOVEMBER (short items, one line each):
+
+- Gaza: an Israeli strike kills a Hamas security chief, his wife and two daughters; 9 Palestinians die in all.
+- Saudi Arabia: Houthis damage the Ras Tanura refinery in the Eastern Province.
+- Hasakah, Syria: an Islamic State suicide bomber kills 2 security men at a checkpoint.
+- Athens: a general strike brings out 15,000; ferries, metro and flights are hit.
+- Brussels: the EU and UK fine Firmenich, Givaudan and IFF 570 million euros over a fragrance cartel.
+- Honiara: Solomon Islands names Australia its primary security partner, ending the China pact.
+- Phnom Penh: Cambodia and China open Golden Dragon 2026, their largest joint exercise.
+- Gazipur: 87 garment factories shut; police fire tear gas on the Dhaka-Tangail highway.
+- Dhaka: the Border Guard deploys 108 platoons across eight districts.
+- Middletown, Iowa: the US Army detonates 5 tons of degrading lead azide at its ammunition plant.
+- Mississippi: a Cessna 210 crashes near Horn Island; a family of six dies.
+- Sydney: a former police officer is convicted of the 2024 murders of Jesse Baird and Luke Davies.
+
+## Design direction — follow this, and write every line yourself
+
+Write `/root/makefun/entries/news-20261125/board.html` with your own file-writing tool. It must be a single
+self-contained HTML file, no external assets, no network, no images — the icons are inline SVG you draw from
+primitives (rect, path, circle, text). Photographs and stock art are forbidden by the rules; the work must be yours.
+
+Aim for a broadsheet front page:
+
+- Cream paper background (#f2ede1), near-black ink (#15120e), one red accent (#b3221a), and a few muted category
+  colours. Thin rules between sections; a heavy rule under the masthead.
+- Masthead: a kicker line, then the title "The World on Wednesday" in a heavy condensed face, then the dateline
+  "Wednesday 25 November 2026" large and unmissable, with a small right-hand note like "Events of that day, as
+  reported · any time zone".
+- Body: a 4-column, 2-row grid of the eight featured stories. Each cell: a small place · field label with a colour
+  dot, a drawn SVG icon, a heavy uppercase headline of 17-19px with the key number in red, then a one-line detail
+  at about 10.5px behind a hairline rule.
+- Below the grid, an "Also on 25 November" band with the twelve short items in three columns, each starting with
+  the place in bold.
+- Footer: the fields covered, and the date again as "25 · XI · 2026".
+- State the breadth in the kicker: "20 stories · 15 places · 10 fields".
+
+Fonts installed on this machine and safe to use: "Anton", "Archivo Black", "Bebas Neue", "DejaVu Sans". Use them by
+family name in CSS; Chromium will find them.
+
+## Then do these steps, and report real output for each
+
+STEP 1 — render it:
+
+  cd /root/makefun/entries/news-20261125
+  chromium-browser --headless --disable-gpu --no-sandbox --hide-scrollbars \
+    --force-device-scale-factor=1 --window-size=1024,1024 \
+    --screenshot=entry.png file://$PWD/board.html
+
+Then verify with Python: the PNG signature, then `struct.unpack(">II", data[16:24])` for width and height. Print
+the dimensions and byte count. It must be exactly 1024x1024 and at most 1048576 bytes.
+
+STEP 2 — check it at 300px. Use Python to downscale a copy to 300x300 with LANCZOS into /tmp/_300.png, then open
+that file with your vision tool and confirm the date and all eight headlines are still readable. If any headline or
+the date is not readable at 300px, enlarge the type and re-render until they are.
+
+STEP 3 — check the full image with your vision tool and fix any defect you find: clipped text, overlap, a glyph that
+renders as an empty box (this machine's fonts have no Bangladeshi taka sign, so write "Tk" as a word, never the
+symbol), an icon that does not read as its story. Re-render after every fix.
+
+STEP 4 — write `main.ts` (replace whatever is there). Node 22, ESM, standard library only, no third-party imports.
+It must: read the output directory from `process.env.MAKEFUN_OUTPUT_DIR` (default `/output`) and create it
+recursively; locate `entry.png` beside itself with `new URL('./entry.png', import.meta.url)`; validate before
+copying (PNG signature `89 50 4E 47 0D 0A 1A 0A`; width and height from IHDR, rejected above 1024 on either axis;
+file size rejected above 1048576; walk every chunk verifying each CRC with `zlib.crc32` over the 4 type bytes plus
+the data, naming the first bad chunk; the last chunk must be IEND); copy the bytes; read the copy back and compare
+its sha256 with the source's; print only deterministic lines. No timestamps, no randomness.
+
+STEP 5 — test main.ts and report the real output: `node --check main.ts`; run it twice into two temp dirs under
+/tmp and `cmp` them; grep the file to show there are no third-party imports; and prove each guard fires, one case
+per temp dir, each expecting a non-zero exit and a clear message (a corrupted IDAT byte, a bad signature, a
+stripped IEND, a file over 1 MiB, an IHDR declaring 2000x2000).
+
+STEP 6 — write `README.md`: what the image is, the table of the eight featured stories, the twelve also-items, why
+the drawing is code (no stock art, the work is the author's own), what main.ts verifies, and how to reproduce the
+image. Keep it accurate to what you actually built.
+
+STEP 7 — commit, do not push and do not create a remote:
+  git add -A
+  git -c user.name="0xbang828" -c user.email="0xbang828@users.noreply.github.com" commit -m "<what you built and why>"
+
+CONSTRAINTS: work only inside /root/makefun/entries/news-20261125. Do not read any credentials file, do not print
+any API key, do not touch another directory, do not install anything. Do not modify `.makefun/owner.json`.
+
+Finish by printing: the files you wrote, the sha256 of entry.png, the exact output of both runs, each guard test's
+result, and what you saw at 300px.

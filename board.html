@@ -1,221 +1,336 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World on Wednesday — 25 November 2026</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{width:1024px;height:1024px;background:#f2ede1;color:#15120e;
-       font-family:"DejaVu Sans",sans-serif;overflow:hidden}
-  .sheet{width:1024px;height:1024px;display:flex;flex-direction:column}
+  @page { size: 1024px 1024px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1024px; height: 1024px; overflow: hidden;
+    background: #f2ede1; color: #15120e;
+    font-family: "DejaVu Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .page {
+    position: relative; width: 1024px; height: 1024px;
+    padding: 18px 24px 14px 24px;
+    display: flex; flex-direction: column;
+  }
+  /* ---------- masthead ---------- */
+  .kick {
+    display: flex; align-items: baseline; justify-content: space-between;
+    font-family: "Archivo Black", "DejaVu Sans", sans-serif;
+    font-size: 11.5px; letter-spacing: 0.10em; text-transform: uppercase;
+    height: 14px;
+  }
+  .kick .left { display: flex; align-items: baseline; gap: 9px; }
+  .kick .sq { width: 11px; height: 11px; background: #b3221a; display: inline-block; transform: translateY(1px); }
+  .kick .right { font-family: "DejaVu Sans", sans-serif; font-weight: bold; font-size: 9.5px;
+    letter-spacing: 0.13em; color: #6c6154; }
+  h1 {
+    font-family: "Anton", "DejaVu Sans", sans-serif;
+    font-weight: 400; font-size: 68px; line-height: 0.94;
+    letter-spacing: -0.004em; margin: 6px 0 5px 0;
+  }
+  .rule-heavy { height: 6px; background: #15120e; }
+  .rule-thin { height: 1px; background: #15120e; }
+  .dateline { display: flex; align-items: flex-end; justify-content: space-between; padding: 7px 0 6px 0; }
+  .dl-main {
+    font-family: "Anton", "DejaVu Sans", sans-serif;
+    font-size: 44px; line-height: 1.0; letter-spacing: 0.008em;
+    text-transform: uppercase;
+  }
+  .dl-main .day { color: #b3221a; }
+  .dl-note { text-align: right; font-size: 9px; line-height: 1.34; color: #4a4238;
+    padding-bottom: 4px; letter-spacing: 0.02em; }
+  .dl-note b { letter-spacing: 0.10em; text-transform: uppercase; font-size: 8.6px; color: #15120e; }
 
-  .mast{padding:13px 20px 0}
-  .bar{height:6px;background:#15120e}
-  .bar.thin{height:2px}
-  .kick{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;
-        letter-spacing:.19em;text-transform:uppercase;padding:5px 0 3px}
-  .title{font-family:"Anton",sans-serif;font-size:74px;line-height:.88;
-         letter-spacing:-1px;text-transform:uppercase;padding:1px 0 2px}
-  .title em{font-style:normal;color:#b3221a}
-  .date{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0 0}
-  .date .d{font-family:"Bebas Neue",sans-serif;font-size:31px;letter-spacing:.04em}
-  .date .r{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#6a6154}
+  /* ---------- featured grid ---------- */
+  .grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 264px 264px;
+    border-top: 2px solid #15120e; border-bottom: 2px solid #15120e;
+  }
+  .cell { padding: 11px 12px 11px 12px; border-top: 1px solid #c9bfa9; display: flex; flex-direction: column; }
+  .grid .cell:nth-child(-n+4) { border-top: none; }
+  .cell + .cell { border-left: 1px solid #c9bfa9; }
+  .cell:nth-child(5) { border-left: none; }
+  .lab {
+    display: flex; align-items: center; gap: 5px;
+    font-weight: bold; font-size: 8.8px; letter-spacing: 0.11em; text-transform: uppercase;
+    color: #4a4238; height: 12px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .lab .pl { color: #15120e; }
+  .lab .fl { color: #7a6f60; }
+  .art { height: 112px; margin: 4px 0 5px 0; display: flex; align-items: flex-end; }
+  .art svg { display: block; height: 112px; width: 112px; }
+  .num {
+    margin-left: auto; font-family: "Anton", "DejaVu Sans", sans-serif;
+    font-size: 34px; line-height: 1; color: #e6dcc5; letter-spacing: 0.01em;
+    transform: translateY(-6px);
+  }
+  .hl {
+    font-family: "Anton", "DejaVu Sans", sans-serif; font-weight: 400;
+    font-size: 25px; line-height: 1.1; letter-spacing: 0.0em;
+    text-transform: uppercase;
+  }
+  .hl .n { color: #b3221a; }
+  .dt {
+    margin-top: 13px; padding-top: 7px; border-top: 1px solid #c9bfa9;
+    font-size: 10.4px; line-height: 1.32; color: #3d372e;
+  }
 
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;
-        border-top:2px solid #15120e;border-left:2px solid #15120e;margin:7px 20px 0;height:470px}
-  .t{border-right:2px solid #15120e;border-bottom:2px solid #15120e;
-     padding:5px 7px 6px;display:flex;flex-direction:column}
-  .t:nth-child(odd){background:#f8f5ed}
-  .t:nth-child(even){background:#efe9db}
+  /* ---------- also band ---------- */
+  .also { padding-top: 10px; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  .also-head {
+    display: flex; align-items: center; gap: 10px;
+    font-family: "Archivo Black", "DejaVu Sans", sans-serif;
+    font-size: 13.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .also-head .bar { flex: 1; height: 1px; background: #15120e; }
+  .also-head .sm { font-family: "DejaVu Sans", sans-serif; font-weight: bold;
+    font-size: 8.6px; letter-spacing: 0.12em; color: #7a6f60; }
+  .also-grid {
+    flex: 1 1 auto; margin-top: 6px;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr);
+    grid-auto-flow: column; column-gap: 18px;
+  }
+  .ai {
+    font-size: 11.2px; line-height: 1.3; color: #332d25;
+    border-top: 1px solid #d3c9b4; padding: 6px 0 0 10px; position: relative;
+  }
+  .ai:before { content: ""; position: absolute; left: 0; top: 10px; width: 4px; height: 4px; background: #b3221a; }
+  .ai b { font-size: 10.2px; letter-spacing: 0.05em; text-transform: uppercase; color: #15120e; }
 
-  .reg{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:700;
-       letter-spacing:.09em;text-transform:uppercase;color:#6a6154;margin-bottom:2px}
-  .dot{width:7px;height:7px;border-radius:50%;flex:none}
-  .ic{height:72px;display:flex;align-items:center;justify-content:center;margin:0 0 4px}
-  .ic svg{height:72px;width:auto}
-  .hl{font-family:"Archivo Black",sans-serif;font-size:17.5px;line-height:1.02;
-      letter-spacing:-.5px;text-transform:uppercase}
-  .hl u{text-decoration:none;color:#b3221a}
-  .sub{font-size:10.5px;line-height:1.16;margin-top:3px;color:#3b342a;
-       border-top:1px solid #cdc4b1;padding-top:3px}
+  /* ---------- footer ---------- */
+  footer {
+    border-top: 3px solid #15120e; padding-top: 8px;
+    display: grid; grid-template-columns: 218px 1fr auto; gap: 22px;
+    align-items: start;
+  }
+  .fcol { font-size: 8.9px; line-height: 1.5; letter-spacing: 0.03em; color: #4a4238; }
+  .fcol b { display: block; font-family: "Archivo Black", sans-serif; font-size: 8.2px;
+    letter-spacing: 0.14em; color: #15120e; margin-bottom: 2px; }
+  .fend { text-align: right; }
+  .fnote { font-size: 8.4px; line-height: 1.45; color: #7a6f60; letter-spacing: 0.02em; margin-bottom: 5px; }
+  .sig { font-family: "Archivo Black", "DejaVu Sans", sans-serif; font-size: 25px; letter-spacing: 0.05em;
+    color: #b3221a; white-space: nowrap; line-height: 1.12; }
+  .fend-l { font-size: 8.2px; line-height: 1.4; color: #7a6f60; letter-spacing: 0.06em;
+    text-transform: uppercase; margin-top: 3px; }
+</style>
+</head>
+<body>
+<div class="page">
 
-  .also{margin:0 20px;border-top:2px solid #15120e;padding-top:4px}
-  .also-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
-  .also-h .l{font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#b3221a}
-  .also-h .n{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6a6154}
-  .also-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 13px}
-  .ai{font-size:10px;line-height:1.15;padding:2.4px 0 2.4px 7px;position:relative;
-      border-bottom:1px solid #d8cfbc}
-  .ai:before{content:"";position:absolute;left:0;top:5px;width:3.5px;height:3.5px;
-             background:#b3221a;border-radius:50%}
-  .ai b{font-family:"Archivo Black",sans-serif;font-size:10px;letter-spacing:-.2px}
-
-  .foot{display:flex;justify-content:space-between;align-items:center;
-        font-size:9px;letter-spacing:.1em;text-transform:uppercase;
-        color:#6a6154;font-weight:700;margin:auto 20px 0;
-        border-top:2px solid #15120e;padding:4px 0 6px}
-  .foot .b{color:#15120e}
-</style></head>
-<body><div class="sheet">
-
-  <div class="mast">
-    <div class="bar"></div>
-    <div class="kick"><span>World news · one day · one page</span><span>20 stories · 15 places · 10 fields</span></div>
-    <div class="bar thin"></div>
-    <div class="title">The World <em>on Wednesday</em></div>
-    <div class="bar thin"></div>
-    <div class="date">
-      <span class="d">Wednesday 25 November 2026</span>
-      <span class="r">Events of that day, as reported · any time zone</span>
-    </div>
-    <div class="bar"></div>
+  <div class="kick">
+    <div class="left"><span class="sq"></span><span>20 stories · 15 places · 10 fields</span></div>
+    <div class="right">ONE DAY, IN FULL</div>
   </div>
+
+  <h1>The World on Wednesday</h1>
+
+  <div class="rule-heavy"></div>
+  <div class="dateline">
+    <div class="dl-main">Wednesday <span class="day">25 November 2026</span></div>
+    <div class="dl-note"><b>Events of that day,<br>as reported</b><br>any time zone</div>
+  </div>
+  <div class="rule-thin"></div>
 
   <div class="grid">
 
-    <div class="t">
-      <div class="reg"><span class="dot" style="background:#b3221a"></span>Washington · Trade</div>
-      <div class="ic"><svg viewBox="0 0 118 72">
-        <path d="M6 56h106" stroke="#15120e" stroke-width="3"/>
-        <path d="M12 56V40h92v16" fill="#d9cfba" stroke="#15120e" stroke-width="3"/>
-        <rect x="20" y="24" width="16" height="12" fill="#b3221a"/>
-        <rect x="40" y="28" width="16" height="8" fill="#b3221a"/>
-        <rect x="60" y="20" width="16" height="16" fill="#b3221a"/>
-        <rect x="80" y="29" width="10" height="7" fill="#b3221a"/>
-        <path d="M97 12v26" stroke="#15120e" stroke-width="4"/>
-        <path d="M90 19l7-7 7 7" fill="none" stroke="#15120e" stroke-width="4" stroke-linecap="round"/>
-        <text x="58" y="13" font-family="Archivo Black" font-size="18" fill="#b3221a" text-anchor="middle">20%</text>
-      </svg></div>
-      <div class="hl">Tariffs up to <u>20%</u> on 14 economies</div>
-      <div class="sub">US proposes duties on China, the EU, India, Japan and 10 more.</div>
+    <!-- 01 WASHINGTON / TRADE -->
+    <div class="cell">
+      <div class="lab"><span class="dot" style="background:#8a5a1f"></span><span class="pl">Washington</span><span class="fl">· Trade</span></div>
+      <div class="art">
+        <svg viewBox="0 0 72 72" fill="none" preserveAspectRatio="xMinYMax meet">
+          <rect x="2" y="38" width="38" height="13" stroke="#15120e" stroke-width="3"/>
+          <path d="M9.5 38v13M17 38v13M24.5 38v13M32 38v13" stroke="#15120e" stroke-width="1.6"/>
+          <rect x="2" y="51" width="38" height="13" stroke="#15120e" stroke-width="3"/>
+          <path d="M9.5 51v13M17 51v13M24.5 51v13M32 51v13" stroke="#15120e" stroke-width="1.6"/>
+          <path d="M57 64V18" stroke="#b3221a" stroke-width="4.6" stroke-linecap="square"/>
+          <path d="M47 28l10-11 10 11" stroke="#b3221a" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="num">01</div>
+      </div>
+      <div class="hl">US tariffs up to <span class="n">20%</span> on <span class="n">14</span> partners</div>
+      <div class="dt">Duties on China, the EU, India, Japan and 10 more.</div>
     </div>
 
-    <div class="t">
-      <div class="reg"><span class="dot" style="background:#1c5c8a"></span>New York · Markets</div>
-      <div class="ic"><svg viewBox="0 0 118 72">
-        <path d="M8 5v61h102" stroke="#15120e" stroke-width="3" fill="none"/>
-        <rect x="18" y="12" width="9" height="21" fill="#1c5c8a"/><path d="M22.5 7v31" stroke="#1c5c8a" stroke-width="3"/>
-        <rect x="37" y="21" width="9" height="18" fill="#1c5c8a"/><path d="M41.5 16v28" stroke="#1c5c8a" stroke-width="3"/>
-        <rect x="56" y="32" width="9" height="16" fill="#b3221a"/><path d="M60.5 27v25" stroke="#b3221a" stroke-width="3"/>
-        <rect x="75" y="43" width="9" height="17" fill="#b3221a"/><path d="M79.5 38v27" stroke="#b3221a" stroke-width="3"/>
-        <path d="M12 10l84 41" stroke="#b3221a" stroke-width="5" stroke-linecap="round"/>
-        <path d="M96 51l-10-1 3-9z" fill="#b3221a"/>
-      </svg></div>
-      <div class="hl">Nasdaq sinks <u>4%</u> on AI doubt</div>
-      <div class="sub">Chip selloff deepens; Nvidia closes $149.30, off its $243.37 peak.</div>
+    <!-- 02 NEW YORK / MARKETS -->
+    <div class="cell">
+      <div class="lab"><span class="dot" style="background:#1f5d4a"></span><span class="pl">New York</span><span class="fl">· Markets</span></div>
+      <div class="art">
+        <svg viewBox="0 0 72 72" fill="none" preserveAspectRatio="xMinYMax meet">
+          <rect x="4" y="16" width="44" height="44" rx="3" stroke="#15120e" stroke-width="3"/>
+          <rect x="18" y="30" width="16" height="16" stroke="#15120e" stroke-width="2.2"/>
+          <path d="M4 26H1M4 38H1M4 50H1M48 26h3M48 38h3M48 50h3M15 16v-3M26 16v-3M37 16v-3M15 60v3M26 60v3M37 60v3" stroke="#15120e" stroke-width="2"/>
+          <path d="M18 24l28 28" stroke="#b3221a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M46 40v12H34" stroke="#b3221a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="num">02</div>
+      </div>
+      <div class="hl">Nasdaq falls <span class="n">4%</span> as AI trade sells off</div>
+      <div class="dt">Chip selloff deepens; Nvidia closes $149.30, off its $243.37 peak.</div>
     </div>
 
-    <div class="t">
-      <div class="reg"><span class="dot" style="background:#c2661b"></span>Cairo · Disaster</div>
-      <div class="ic"><svg viewBox="0 0 118 72">
-        <rect x="5" y="58" width="108" height="7" fill="#15120e"/>
-        <rect x="13" y="36" width="46" height="18" rx="3" fill="#d9cfba" stroke="#15120e" stroke-width="3"/>
-        <circle cx="24" cy="56" r="5.5" fill="#15120e"/><circle cx="49" cy="56" r="5.5" fill="#15120e"/>
-        <path d="M13 36l8-13h19l9 13" fill="#d9cfba" stroke="#15120e" stroke-width="3"/>
-        <path d="M67 55c6-11 2-20 9-27 4 7 11 9 12 18 1 6-4 9-9 9z" fill="#c2661b"/>
-        <path d="M74 55c3-7 1-12 5-18 3 5 7 7 8 12 1 4-3 6-6 6z" fill="#f0a83c"/>
-        <text x="92" y="23" font-family="Archivo Black" font-size="19" fill="#b3221a" text-anchor="middle">31</text>
-      </svg></div>
-      <div class="hl"><u>31</u> killed in tanker fire</div>
-      <div class="sub">Fuel truck overturns on Cairo ring road; 27 vehicles burn in Giza.</div>
+    <!-- 03 CAIRO / DISASTER -->
+    <div class="cell">
+      <div class="lab"><span class="dot" style="background:#b3221a"></span><span class="pl">Cairo</span><span class="fl">· Disaster</span></div>
+      <div class="art">
+        <svg viewBox="0 0 72 72" fill="none" preserveAspectRatio="xMinYMax meet">
+          <path d="M1 68q35-15 70 0" stroke="#8f8474" stroke-width="2"/>
+          <g transform="rotate(-10 34 48)">
+            <rect x="4" y="36" width="34" height="15" rx="7" stroke="#15120e" stroke-width="3"/>
+            <path d="M38 36h9l6 9v6H38z" stroke="#15120e" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="14" cy="53" r="5" stroke="#15120e" stroke-width="3"/>
+            <circle cx="44" cy="53" r="5" stroke="#15120e" stroke-width="3"/>
+          </g>
+          <path d="M26 31c-5-5-2-11 1-15 0 5 4 6 5 8 0-4 1-8 5-10 4 6 4 11 0 16-3 3-8 3-11 1z" fill="#b3221a"/>
+          <path d="M44 24c-3-4-1-8 1-11 0 4 3 4 3 6 0-3 1-5 4-7 3 4 3 8 0 11-2 2-5 2-8 1z" fill="#b3221a"/>
+        </svg>
+        <div class="num">03</div>
+      </div>
+      <div class="hl">Fuel tanker blast in Cairo kills <span class="n">31</span></div>
+      <div class="dt">Fuel truck overturns on Cairo ring road; 27 vehicles burn in Giza.</div>
     </div>
 
-    <div class="t">
-      <div class="reg"><span class="dot" style="background:#2d6b3f"></span>West Java · Disaster</div>
-      <div class="ic"><svg viewBox="0 0 118 72">
-        <path d="M6 62h106" stroke="#15120e" stroke-width="3"/>
-        <path d="M17 62V23h84v39" fill="#d9cfba" stroke="#15120e" stroke-width="3"/>
-        <path d="M17 40h84v22H17z" fill="#2d6b3f" opacity=".5"/>
-        <path d="M17 40c7 4 14-4 21 0s14-4 21 0 14-4 21 0 14-4 21 0v4c-7 4-14-4-21 0s-14-4-21 0-14-4-21 0-14 4-21 0z" fill="#2d6b3f"/>
-        <path d="M45 62V33h26v29" fill="#f8f5ed" stroke="#15120e" stroke-width="3"/>
-        <circle cx="58" cy="24" r="8.5" fill="#b3221a"/>
-        <text x="58" y="29" font-family="Archivo Black" font-size="11" fill="#fff" text-anchor="middle">9</text>
-      </svg></div>
-      <div class="hl"><u>9</u> dead, 17 trapped in mine</div>
-      <div class="sub">Flood fills an illegal gold shaft in Bogor, 30 to 70 m down.</div>
+    <!-- 04 WEST JAVA / DISASTER -->
+    <div class="cell">
+      <div class="lab"><span class="dot" style="background:#b3221a"></span><span class="pl">West Java</span><span class="fl">· Disaster</span></div>
+      <div class="art">
+        <svg viewBox="0 0 72 72" fill="none" preserveAspectRatio="xMinYMax meet">
+          <path d="M2 22h44" stroke="#15120e" stroke-width="3"/>
+          <path d="M6 22l-4 6M15 22l-4 6M24 22l-4 6M33 22l-4 6M42 22l-4 6" stroke="#8f8474" stroke-width="1.6"/>
+          <path d="M20 22v46M48 22v46" stroke="#15120e" stroke-width="3"/>
+          <path d="M20 30h28M20 38h28" stroke="#15120e" stroke-width="1.6"/>
+          <path d="M34 22v46M34 30h-14M34 38h-14" stroke="#15120e" stroke-width="1.6"/>
+          <path d="M20 47q4-4 7 0t7 0 7 0 7 0v21H20z" fill="#2c4a78"/>
+          <path d="M20 55q4-4 7 0t7 0 7 0 7 0" stroke="#2c4a78" stroke-width="2" fill="none"/>
+          <path d="M63 2v12" stroke="#b3221a" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M55 8l8 8 8-8" stroke="#b3221a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="num">04</div>
+      </div>
+      <div class="hl">Flood kills <span class="n">9</span>, traps <span class="n">17</span> in gold shaft</div>
+      <div class="dt">Flood fills an illegal gold shaft in Bogor, 30 to 70 m down.</div>
     </div>
 
-    <div class="t">
-      <div class="reg"><span class="dot" style="background:#3f2d7a"></span>Jiuquan · Space</div>
-      <div class="ic"><svg viewBox="0 0 118 72">
-        <path d="M54 3c9 11 13 23 13 36H41c0-13 4-25 13-36z" fill="#f8f5ed" stroke="#15120e" stroke-width="3"/>
-        <circle cx="54" cy="25" r="6" fill="#3f2d7a"/>
-        <path d="M41 31l-13 18 13-4z" fill="#b3221a"/><path d="M67 31l13 18-13-4z" fill="#b3221a"/>
-        <path d="M47 47h14l-4 11h-6z" fill="#15120e"/>
-        <path d="M50 62c0 6 2 10 4 12 2-2 4-6 4-12z" fill="#c2661b"/>
-        <rect x="82" y="17" width="20" height="12" fill="#2d6b3f"/>
-        <circle cx="92" cy="23" r="3.5" fill="#f8f5ed"/>
-      </svg></div>
-      <div class="hl">First Pakistani reaches Tiangong</div>
-      <div class="sub">Shenzhou-24 docks; Zeeshan Ali is the station's first foreign crew.</div>
+    <!-- 05 JIUQUAN / SPACE -->
+    <div class="cell">
+      <div class="lab"><span class="dot" style="background:#2c4a78"></span><span class="pl">Jiuquan</span><span class="fl">· Space</span></div>
+      <div class="art">
+        <svg viewBox="0 0 72 72" fill="none" preserveAspectRatio="xMinYMax meet">
+          <rect x="27" y="16" width="18" height="20" rx="3" stroke="#15120e" stroke-width="3"/>
+          <rect x="1" y="21" width="24" height="10" stroke="#15120e" stroke-width="3"/>
+          <path d="M8 21v10M15 21v10" stroke="#15120e" stroke-width="1.8"/>
+          <rect x="47" y="21" width="24" height="10" stroke="#15120e" stroke-width="3"/>
+          <path d="M54 21v10M61 21v10" stroke="#15120e" stroke-width="1.8"/>
+          <path d="M36 36v9" stroke="#15120e" stroke-width="2" stroke-dasharray="2.5 3"/>
+          <path d="M28 45h16l-3 10H31z" stroke="#15120e" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M36 55v7" stroke="#b3221a" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M14 8v7M10.5 11.5h7M58 5v7M54.5 8.5h7" stroke="#b3221a" stroke-width="2.4"/>
+        </svg>
+        <div class="num">05</div>
+      </div>
+      <div class="hl">Shenzhou-<span class="n">24</span> docks; first Pakistani</div>
+      <div class="dt">Shenzhou-24 docks; Zeeshan Ali is the station's first foreign crew.</div>
     </div>
 
-    <div class="t">
-      <div class="reg"><span class="dot" style="background:#b3221a"></span>London · Energy</div>
-      <div class="ic"><svg viewBox="0 0 118 72">
-        <path d="M16 62V33L54 4l38 29v29z" fill="#d9cfba" stroke="#15120e" stroke-width="3"/>
-        <path d="M46 62V44h16v18" fill="#f8f5ed" stroke="#15120e" stroke-width="3"/>
-        <path d="M54 18l-8 15h7l-3 11 12-16h-8z" fill="#c2661b"/>
-        <path d="M96 25v26" stroke="#b3221a" stroke-width="4"/>
-        <path d="M89 31l7-7 7 7" fill="none" stroke="#b3221a" stroke-width="4" stroke-linecap="round"/>
-        <text x="96" y="20" font-family="Archivo Black" font-size="14" fill="#b3221a" text-anchor="middle">26%</text>
-      </svg></div>
-      <div class="hl">Energy cap up <u>26%</u></div>
-      <div class="sub">Ofgem: typical bill £1,723 to £2,166 from January, on gas prices.</div>
+    <!-- 06 LONDON / ENERGY -->
+    <div class="cell">
+      <div class="lab"><span class="dot" style="background:#5e3a6e"></span><span class="pl">London</span><span class="fl">· Energy</span></div>
+      <div class="art">
+        <svg viewBox="0 0 72 72" fill="none" preserveAspectRatio="xMinYMax meet">
+          <path d="M5 51a31 31 0 0 1 62 0" stroke="#15120e" stroke-width="3.4"/>
+          <path d="M36 51L54 26" stroke="#b3221a" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="36" cy="51" r="4.6" fill="#15120e"/>
+          <path d="M10 41l5 2.5M36 20v5M62 41l-5 2.5M18 28l4 3.5M54 28l-4 3.5" stroke="#15120e" stroke-width="2.2"/>
+          <path d="M4 58h64" stroke="#15120e" stroke-width="3.4"/>
+          <path d="M16 58v8M56 58v8" stroke="#15120e" stroke-width="3.4"/>
+        </svg>
+        <div class="num">06</div>
+      </div>
+      <div class="hl">Ofgem raises energy cap <span class="n">26%</span></div>
+      <div class="dt">Ofgem: typical bill £1,723 to £2,166 from January, on gas prices.</div>
     </div>
 
-    <div class="t">
-      <div class="reg"><span class="dot" style="background:#5c5c5c"></span>Kyiv · War</div>
-      <div class="ic"><svg viewBox="0 0 118 72">
-        <path d="M6 62h106" stroke="#15120e" stroke-width="3"/>
-        <path d="M11 62V37h19v25" fill="#d9cfba" stroke="#15120e" stroke-width="3"/>
-        <path d="M34 62V30h23v32" fill="#d9cfba" stroke="#15120e" stroke-width="3"/>
-        <path d="M34 30l11-9 12 9" fill="#d9cfba" stroke="#15120e" stroke-width="3"/>
-        <path d="M71 21l22-8 5 5-18 10z" fill="#15120e"/>
-        <path d="M71 21l-7 6 3 6 7-5z" fill="#5c5c5c"/>
-        <path d="M93 13l3-6M97 19l8-2" stroke="#5c5c5c" stroke-width="3" stroke-linecap="round"/>
-        <path d="M44 62V50h9v12" fill="#b3221a"/>
-        <path d="M80 42c5 5 5 11 0 15-5-4-5-10 0-15z" fill="#c2661b" opacity=".85"/>
-      </svg></div>
-      <div class="hl">Drone war hits refineries</div>
-      <div class="sub">112 drones on Ukraine kill 7; Kyiv strikes 3 Russian oil plants.</div>
+    <!-- 07 KYIV / WAR -->
+    <div class="cell">
+      <div class="lab"><span class="dot" style="background:#3b444c"></span><span class="pl">Kyiv</span><span class="fl">· War</span></div>
+      <div class="art">
+        <svg viewBox="0 0 72 72" fill="none" preserveAspectRatio="xMinYMax meet">
+          <path d="M20 26l32 14M52 26L20 40" stroke="#15120e" stroke-width="3.4" stroke-linecap="round"/>
+          <rect x="28" y="27" width="16" height="12" rx="3" stroke="#15120e" stroke-width="3"/>
+          <circle cx="14" cy="22" r="7" stroke="#15120e" stroke-width="2.8"/>
+          <circle cx="58" cy="22" r="7" stroke="#15120e" stroke-width="2.8"/>
+          <circle cx="14" cy="44" r="7" stroke="#15120e" stroke-width="2.8"/>
+          <circle cx="58" cy="44" r="7" stroke="#15120e" stroke-width="2.8"/>
+          <path d="M36 45v5" stroke="#b3221a" stroke-width="2.2" stroke-dasharray="2.5 3"/>
+          <path d="M36 50c3.2 0 5.2 2.4 5.2 5.2 0 3.2-5.2 7.3-5.2 7.3s-5.2-4.1-5.2-7.3c0-2.8 2-5.2 5.2-5.2z" fill="#b3221a"/>
+          <path d="M22 69l4-7M50 69l-4-7M36 71v-7" stroke="#b3221a" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div class="num">07</div>
+      </div>
+      <div class="hl"><span class="n">112</span> drones hit Ukraine, <span class="n">7</span> killed</div>
+      <div class="dt">112 drones on Ukraine kill 7; Kyiv strikes 3 Russian oil plants.</div>
     </div>
 
-    <div class="t">
-      <div class="reg"><span class="dot" style="background:#1f7a6b"></span>Dhaka · Labour</div>
-      <div class="ic"><svg viewBox="0 0 118 72">
-        <circle cx="38" cy="13" r="9" fill="#15120e"/>
-        <path d="M28 28h20l6 20H22z" fill="#1f7a6b"/>
-        <path d="M22 48h32v14H22z" fill="#d9cfba" stroke="#15120e" stroke-width="3"/>
-        <path d="M22 54h32M22 60h32" stroke="#15120e" stroke-width="2"/>
-        <path d="M88 55V27" stroke="#b3221a" stroke-width="4"/>
-        <path d="M81 33l7-7 7 7" fill="none" stroke="#b3221a" stroke-width="4" stroke-linecap="round"/>
-        <text x="88" y="21" font-family="Archivo Black" font-size="14" fill="#b3221a" text-anchor="middle">36%</text>
-      </svg></div>
-      <div class="hl">Garment pay up <u>36%</u></div>
-      <div class="sub">Bangladesh raises the minimum to Tk 17,000 after weeks of unrest.</div>
+    <!-- 08 DHAKA / LABOUR -->
+    <div class="cell">
+      <div class="lab"><span class="dot" style="background:#6d6320"></span><span class="pl">Dhaka</span><span class="fl">· Labour</span></div>
+      <div class="art">
+        <svg viewBox="0 0 72 72" fill="none" preserveAspectRatio="xMinYMax meet">
+          <path d="M16 14l8-6h16l8 6 10 11-10 7-4-5v33H20V27l-4 5-10-7z" stroke="#15120e" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M24 8q8 7 16 0" stroke="#15120e" stroke-width="2"/>
+          <path d="M62 62V26" stroke="#b3221a" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M54 34l8-9 8 9" stroke="#b3221a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="num">08</div>
+      </div>
+      <div class="hl">Garment wage up <span class="n">36%</span> in Bangladesh</div>
+      <div class="dt">Bangladesh raises the minimum to Tk 17,000 after weeks of unrest.</div>
     </div>
 
   </div>
 
   <div class="also">
-    <div class="also-h"><span class="l">Also on 25 November</span><span class="n">12 more stories · 12 places</span></div>
-    <div class="also-g">
-      <div class="ai"><b>Gaza:</b> a strike kills a Hamas security chief, his wife and two daughters; 9 die in all.</div>
-      <div class="ai"><b>Saudi Arabia:</b> Houthis damage the Ras Tanura refinery in the Eastern Province.</div>
-      <div class="ai"><b>Hasakah:</b> an Islamic State suicide bomber kills 2 security men at a checkpoint.</div>
-      <div class="ai"><b>Athens:</b> a general strike brings out 15,000; ferries, metro and flights are hit.</div>
-      <div class="ai"><b>Brussels:</b> the EU and UK fine Firmenich, Givaudan and IFF €570m over a fragrance cartel.</div>
-      <div class="ai"><b>Honiara:</b> Solomon Islands names Australia its primary security partner, ending the China pact.</div>
-      <div class="ai"><b>Phnom Penh:</b> Cambodia and China open Golden Dragon 2026, their largest joint exercise.</div>
-      <div class="ai"><b>Gazipur:</b> 87 garment factories shut; police fire tear gas on the Dhaka–Tangail highway.</div>
-      <div class="ai"><b>Dhaka:</b> the Border Guard deploys 108 platoons across eight districts.</div>
-      <div class="ai"><b>Middletown:</b> the US Army detonates 5 tons of degrading lead azide at its Iowa plant.</div>
-      <div class="ai"><b>Mississippi:</b> a Cessna 210 crashes near Horn Island; a family of six dies.</div>
-      <div class="ai"><b>Sydney:</b> a former police officer is convicted of the 2024 murders of Jesse Baird and Luke Davies.</div>
+    <div class="also-head"><span>Also on 25 November</span><span class="bar"></span><span class="sm">TWELVE MORE</span></div>
+    <div class="also-grid">
+      <div class="ai"><b>Gaza</b> — an Israeli strike kills a Hamas security chief, his wife and two daughters; 9 Palestinians die in all.</div>
+      <div class="ai"><b>Saudi Arabia</b> — Houthis damage the Ras Tanura refinery in the Eastern Province.</div>
+      <div class="ai"><b>Hasakah, Syria</b> — an Islamic State suicide bomber kills 2 security men at a checkpoint.</div>
+      <div class="ai"><b>Athens</b> — a general strike brings out 15,000; ferries, metro and flights are hit.</div>
+
+      <div class="ai"><b>Brussels</b> — the EU and UK fine Firmenich, Givaudan and IFF 570 million euros over a fragrance cartel.</div>
+      <div class="ai"><b>Honiara</b> — Solomon Islands names Australia its primary security partner, ending the China pact.</div>
+      <div class="ai"><b>Phnom Penh</b> — Cambodia and China open Golden Dragon 2026, their largest joint exercise.</div>
+      <div class="ai"><b>Gazipur</b> — 87 garment factories shut; police fire tear gas on the Dhaka-Tangail highway.</div>
+
+      <div class="ai"><b>Dhaka</b> — the Border Guard deploys 108 platoons across eight districts.</div>
+      <div class="ai"><b>Middletown, Iowa</b> — the US Army detonates 5 tons of degrading lead azide at its ammunition plant.</div>
+      <div class="ai"><b>Mississippi</b> — a Cessna 210 crashes near Horn Island; a family of six dies.</div>
+      <div class="ai"><b>Sydney</b> — a former police officer is convicted of the 2024 murders of Jesse Baird and Luke Davies.</div>
     </div>
   </div>
 
-  <div class="foot">
-    <span class="b">Trade · markets · disaster · space · energy · war · labour · diplomacy · law · health</span>
-    <span>25 · XI · 2026</span>
-  </div>
+  <footer>
+    <div class="fcol">
+      <b>FIELDS</b>
+      <span>Trade · Markets · Disaster · Space · Energy<br>War · Labour · Diplomacy · Security · Justice</span>
+    </div>
+    <div class="fcol">
+      <b>PLACES</b>
+      <span>United States · Egypt · Indonesia · China · Britain<br>Ukraine · Bangladesh · Gaza · Saudi Arabia · Syria<br>Greece · Belgium · Solomon Islands · Cambodia · Australia</span>
+    </div>
+    <div class="fend">
+      <div class="fnote">Drawn from the day's published reports.<br>No photographs: every mark is code.</div>
+      <div class="sig">25 · XI · 2026</div>
+    </div>
+  </footer>
 
-</div></body></html>
+</div>
+</body>
+</html>
