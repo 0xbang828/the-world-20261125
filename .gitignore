@@ -1,1 +1,5 @@
+.task-author.txt
+.task-*.txt
+.session*.log
+transcripts.tar.gz
 out/
